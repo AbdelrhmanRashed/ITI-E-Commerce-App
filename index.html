@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-commerce App | Products</title>
+
+    <link rel="stylesheet" href="styles/normalize.css" />
+    <link rel="stylesheet" href="styles/style.css" />
+    <script
+      defer
+      type="module"
+      src="js/controllers/productsController.js"
+    ></script>
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <div class="container">
+          <div class="nav__logo">
+            <h1>ITI E-Commerce App</h1>
+          </div>
+          <ul class="nav__links">
+            <li class="nav__link active">
+              <a href="index.html">Products</a>
+            </li>
+            <li class="nav__link">
+              <a href="cart.html" class="nav__cart-link">
+                <span>Cart</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="nav__cart-icon"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+                  />
+                </svg>
+                <span class="nav__cart-badge">0</span>
+              </a>
+            </li>
+            <li class="nav__profile">
+              <a href="#">
+                <img src="assets/images/avatar.png" alt="User avatar" />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div class="main--heading">
+        <div class="container">
+          <div class="heading">
+            <div class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"
+                />
+              </svg>
+            </div>
+            <h2>Todays For You!</h2>
+          </div>
+          <div class="categories">
+            <ul id="productsCategories"></ul>
+          </div>
+        </div>
+      </div>
+      <section class="product--section">
+        <div class="container" id="productsContainer"></div>
+      </section>
+      <div class="toast" id="toast">
+        <p>Product added to cart!</p>
+      </div>
+    </main>
+  </body>
+</html>

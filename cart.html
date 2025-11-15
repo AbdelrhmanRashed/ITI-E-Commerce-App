@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-commerce App | Cart</title>
+
+    <link rel="stylesheet" href="styles/normalize.css" />
+    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/cartStyle.css" />
+    <script defer type="module" src="js/controllers/cartController.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <div class="container">
+          <div class="nav__logo">
+            <h1>ITI E-Commerce App</h1>
+          </div>
+          <ul class="nav__links">
+            <li class="nav__link">
+              <a href="index.html">Products</a>
+            </li>
+            <li class="nav__link active">
+              <a href="cart.html" class="nav__cart-link">
+                <span>Cart</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="nav__cart-icon"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+                  />
+                </svg>
+                <span class="nav__cart-badge">0</span>
+              </a>
+            </li>
+            <li class="nav__profile">
+              <a href="#">
+                <img src="assets/images/avatar.png" alt="User avatar" />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div class="main--heading">
+        <div class="container">
+          <div class="heading">
+            <div class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+                />
+              </svg>
+            </div>
+            <h2>Shopping Cart</h2>
+          </div>
+          <div class="categories">
+            <ul id="productsCategories"></ul>
+          </div>
+        </div>
+      </div>
+
+      <section class="container">
+        <!-- Empty Cart Message -->
+        <div id="emptyCartMessage" class="empty-cart" style="display: none">
+          <div class="empty-cart__icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+              />
+            </svg>
+          </div>
+          <h2 class="empty-cart__title">Your cart is empty</h2>
+          <p class="empty-cart__description">
+            Looks like you haven't added any items to your cart yet. Start
+            shopping to fill it up!
+          </p>
+          <a href="index.html" class="empty-cart__button">Browse Products</a>
+        </div>
+
+        <!-- Cart Content (shown when cart has items) -->
+        <div id="cartContent">
+          <p class="cart-info">
+            You have
+            <strong> <span id="cartLength">3</span> products</strong> in your
+            cart
+          </p>
+
+          <div class="cart-header">
+            <span>Product</span>
+            <span>Price</span>
+            <span>Quantity</span>
+            <span>Total</span>
+            <span>Action</span>
+          </div>
+
+          <div id="cartItems"></div>
+
+          <!-- Footer -->
+          <div class="cart-footer">
+            <div class="subtotal">
+              <p>Total Price: <strong id="totalPrice">$122.34</strong></p>
+            </div>
+
+            <div class="cart-actions">
+              <a class="continue" href="index.html">CONTINUE SHIPPING</a>
+              <button class="checkout" id="purchaseBtn">GO TO CHECKOUT</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Overlay -->
+    <div class="confirm-overlay" id="confirmBox">
+      <div class="confirm-box">
+        <h3>Are you sure?</h3>
+        <p>Are you sure you want to delete this item?</p>
+
+        <div class="confirm-actions">
+          <button id="confirmNo" class="btn btn-no">No</button>
+          <button id="confirmDelete" class="btn btn-delete">Delete</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
